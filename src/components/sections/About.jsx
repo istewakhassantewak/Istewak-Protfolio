@@ -41,7 +41,7 @@ export default function About() {
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-primary/5 border border-primary/20 mb-5">
               <HiBriefcase className="text-primary mt-1 shrink-0" size={20} aria-hidden="true" />
-              <div>
+              <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-0.5">
                   Current Role · August 2026 – Present
                 </p>
@@ -53,18 +53,20 @@ export default function About() {
                   href="https://www.lakevalleyflowercity.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 mt-3 px-3.5 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold hover:bg-secondary transition-colors whitespace-nowrap shadow-xs"
+                  className="inline-flex items-center gap-1.5 mt-3 min-h-[44px] max-w-full px-3.5 py-2 rounded-lg bg-primary text-slate-950 text-xs font-semibold hover:bg-accent transition-colors break-all sm:break-normal shadow-xs"
                 >
-                  <HiExternalLink size={14} aria-hidden="true" />
-                  Visit www.lakevalleyflowercity.com
+                  <HiExternalLink size={14} className="shrink-0" aria-hidden="true" />
+                  <span>Visit www.lakevalleyflowercity.com</span>
                 </a>
               </div>
             </div>
 
             <div className="flex items-start gap-3 mb-4">
               <HiAcademicCap className="text-primary mt-1 shrink-0" size={20} aria-hidden="true" />
-              <div>
-                <p className="font-semibold">Bachelor of Science (B.Sc.) in Software Engineering</p>
+              <div className="min-w-0">
+                <p className="font-semibold">
+                  Bachelor of Science (B.Sc.) in Software Engineering (Major in Data Science)
+                </p>
                 <p className="text-text/60 text-sm">Daffodil International University</p>
                 <p className="text-accent text-sm">Graduated: June 2026 · CGPA 3.77</p>
               </div>
@@ -72,7 +74,7 @@ export default function About() {
 
             <div className="flex items-start gap-3">
               <HiLocationMarker className="text-primary mt-1 shrink-0" size={20} aria-hidden="true" />
-              <div>
+              <div className="min-w-0">
                 <p className="font-semibold">Location</p>
                 <p className="text-text/60 text-sm">{contactInfo.location}</p>
               </div>
@@ -80,7 +82,7 @@ export default function About() {
           </div>
         </AnimatedCard>
 
-        <div className="space-y-8">
+        <div className="space-y-8 min-w-0">
           <AnimatedCard delay={0.1}>
             <div className="glass-card p-6 md:p-8">
               <h3 className="text-xl font-bold mb-4">Skills & Technologies</h3>
@@ -92,7 +94,7 @@ export default function About() {
             </div>
           </AnimatedCard>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="stats-grid grid grid-cols-1 gap-4">
             {stats.map((stat, index) => (
               <StatCard key={stat.label} stat={stat} index={index} />
             ))}

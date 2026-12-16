@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import Hero from '../components/sections/Hero';
+import SeoHead from '../components/seo/SeoHead';
 import { useHashScroll } from '../hooks/useHashScroll';
 
 const About = lazy(() => import('../components/sections/About'));
@@ -22,6 +23,11 @@ export default function HomePage() {
 
   return (
     <main>
+      <SeoHead
+        title="Istewak Hassan Tewak | Software Engineer & React Developer"
+        description="Portfolio of Istewak Hassan Tewak, Software Engineer and React/MERN Stack Web Developer in Dhaka, Bangladesh. Explore live projects and get in touch."
+        path="/"
+      />
       <Hero />
       <Suspense fallback={<SectionLoader />}>
         <About />

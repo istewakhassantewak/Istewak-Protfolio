@@ -23,17 +23,17 @@ export default function ProjectFilters({
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             aria-label="Search projects"
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-text/15 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 text-sm text-text placeholder:text-text/45"
+            className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 text-base sm:text-sm text-text placeholder:text-text/45"
           />
         </div>
         <select
           value={techFilter}
           onChange={(e) => onTechFilterChange(e.target.value)}
           aria-label="Filter by technology"
-          className="px-4 py-2.5 rounded-xl bg-white border border-text/15 focus:border-primary focus:outline-none text-sm text-text cursor-pointer min-w-[180px]"
+          className="w-full sm:w-auto sm:min-w-[180px] min-h-[44px] px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-primary focus:outline-none text-base sm:text-sm text-text cursor-pointer"
         >
           {techOptions.map((tech) => (
-            <option key={tech} value={tech} className="bg-white text-text">
+            <option key={tech} value={tech} className="bg-surface text-text">
               {tech === 'all' ? 'All Technologies' : tech}
             </option>
           ))}

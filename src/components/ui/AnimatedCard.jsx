@@ -10,7 +10,7 @@ export default function AnimatedCard({ children, delay = 0, className = '' }) {
       custom={delay}
       variants={fadeUp}
       whileHover={{ y: -4, transition: { duration: 0.2 } }}
-      className={className}
+      className={`min-w-0 w-full ${className}`}
     >
       {children}
     </motion.div>

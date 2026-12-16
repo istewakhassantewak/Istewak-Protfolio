@@ -17,7 +17,7 @@ export default function BackToTop() {
           whileTap={{ scale: 0.95 }}
           onClick={scrollToTop}
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-50 p-3 rounded-full glass bg-primary/20 text-primary border border-primary/30 hover:bg-primary/30 transition-colors cursor-pointer shadow-lg shadow-primary/10"
+          className="fixed safe-bottom-action z-50 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full glass bg-primary/20 text-primary border border-primary/30 hover:bg-primary/30 transition-colors cursor-pointer shadow-lg shadow-primary/10"
         >
           <HiArrowUp size={22} />
         </motion.button>

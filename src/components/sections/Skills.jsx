@@ -17,7 +17,7 @@ function SkillBar({ skill, delay }) {
         </div>
         <span className="text-primary text-sm font-semibold shrink-0">{skill.percentage}%</span>
       </div>
-      <div className="h-2 rounded-full bg-text/10 overflow-hidden">
+      <div className="h-2 rounded-full bg-white/10 overflow-hidden">
         <motion.div
           initial={{ width: 0 }}
           animate={isInView ? { width: `${skill.percentage}%` } : { width: 0 }}
@@ -36,7 +36,10 @@ function SkillBar({ skill, delay }) {
 
 export default function Skills() {
   return (
-    <SectionWrapper id="skills" className="bg-surface/40">
+    <SectionWrapper
+      id="skills"
+      className="bg-white/[0.02] backdrop-blur-md border-y border-white/[0.06]"
+    >
       <SectionHeading
         title="Skills"
         subtitle="Technologies and tools I use to build modern web applications."

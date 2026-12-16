@@ -14,7 +14,7 @@ class ErrorBoundary extends Component {
   render() {
     if (this.state.error) {
       return (
-        <main className="min-h-screen flex items-center justify-center px-4">
+        <main className="min-h-dvh flex items-center justify-center px-4">
           <div className="text-center max-w-lg">
             <h1 className="text-2xl font-bold mb-3">Something went wrong</h1>
             <p className="text-text/60 mb-6">

@@ -93,7 +93,8 @@ export default function Navbar() {
 
   const linkClass = (link) => {
     const active = isLinkActive(link);
-    const base = 'relative px-4 py-2 text-sm rounded-lg transition-all cursor-pointer font-medium';
+    const base =
+      'relative px-4 py-2 text-sm rounded-lg transition-all cursor-pointer font-medium whitespace-nowrap';
     return active
       ? `${base} text-primary`
       : `${base} text-text/75 hover:text-text hover:bg-text/5`;
@@ -102,17 +103,17 @@ export default function Navbar() {
   const mobileLinkClass = (link) => {
     const active = isLinkActive(link);
     const base =
-      'flex items-center gap-3 w-full text-left py-3.5 px-2 text-base font-medium border-b border-text/10 transition-colors cursor-pointer';
+      'flex items-center gap-3 w-full min-h-[44px] text-left py-3 px-2 text-base font-medium border-b border-text/10 transition-colors cursor-pointer';
     return active
       ? `${base} text-primary`
       : `${base} text-text hover:text-primary`;
   };
 
-  const drawerBg = 'bg-white/95 backdrop-blur-xl border-l border-text/10';
+  const drawerBg = 'bg-[#0b0d0c]/95 backdrop-blur-xl border-l border-white/10';
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-background/90 backdrop-blur-xl border-b border-text/10 shadow-sm py-3' : 'bg-transparent py-5'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-[#060908]/75 backdrop-blur-2xl border-b border-white/12 shadow-lg shadow-black/50 py-3' : 'bg-transparent py-5'
         }`}
     >
       <nav
@@ -122,19 +123,21 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           to="/"
-          className="flex items-center gap-3 group"
+          className="flex items-center gap-3 group shrink-0"
           onClick={() => handleSectionClick('home')}
         >
-          {/* FIX: use onError fallback in case image path is wrong */}
           <img
             src="/istee.png"
             alt="Istewak Hassan Tewak"
+            width={40}
+            height={40}
+            decoding="async"
             onError={(e) => {
               e.currentTarget.style.display = 'none';
             }}
             className="w-10 h-10 rounded-full border-2 border-primary/50 group-hover:border-primary transition-colors object-cover"
           />
-          <span className="font-bold text-sm md:text-base">
+          <span className="font-bold text-sm md:text-base whitespace-nowrap">
             Istewak<span className="text-primary">.</span>
           </span>
         </Link>
@@ -167,7 +170,7 @@ export default function Navbar() {
             onClick={() => setMenuOpen((open) => !open)}
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
-            className="lg:hidden p-2.5 rounded-xl glass hover:bg-text/10 transition-colors cursor-pointer"
+            className="lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl glass hover:bg-text/10 transition-colors cursor-pointer"
           >
             {menuOpen ? <HiX size={22} /> : <HiMenu size={22} />}
           </button>
@@ -195,17 +198,17 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className={`fixed top-0 right-0 h-full w-72 z-50 lg:hidden flex flex-col ${drawerBg}`}
+              className={`fixed top-0 right-0 h-dvh w-[min(18rem,85vw)] z-50 lg:hidden flex flex-col overflow-y-auto safe-drawer ${drawerBg}`}
             >
               {/* Drawer header */}
-              <div className="flex items-center justify-between px-6 py-5 border-b border-text/10">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
                 <span className="font-bold text-base">
                   Istewak<span className="text-primary">.</span>
                 </span>
                 <button
                   type="button"
                   onClick={() => setMenuOpen(false)}
-                  className="p-2 rounded-lg hover:bg-text/10 transition-colors"
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg hover:bg-text/10 transition-colors cursor-pointer"
                   aria-label="Close menu"
                 >
                   <HiX size={20} />
@@ -227,7 +230,6 @@ export default function Navbar() {
                         className={mobileLinkClass(link)}
                         onClick={() => setMenuOpen(false)}
                       >
-                        {/* Active dot indicator */}
                         <span
                           className={`w-1.5 h-1.5 rounded-full shrink-0 transition-colors ${isLinkActive(link) ? 'bg-primary' : 'bg-transparent'
                             }`}

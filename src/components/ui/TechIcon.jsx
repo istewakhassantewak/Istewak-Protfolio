@@ -25,16 +25,16 @@ const iconMap = {
 };
 
 const colorMap = {
-  react: 'text-cyan-600',
-  javascript: 'text-amber-500',
-  tailwind: 'text-teal-600',
-  html: 'text-orange-600',
-  css: 'text-blue-600',
-  git: 'text-orange-600',
+  react: 'text-cyan-400',
+  javascript: 'text-yellow-400',
+  tailwind: 'text-teal-400',
+  html: 'text-orange-500',
+  css: 'text-blue-500',
+  git: 'text-orange-500',
   github: 'text-text',
-  firebase: 'text-amber-600',
+  firebase: 'text-yellow-500',
   vercel: 'text-text',
-  vscode: 'text-blue-600',
+  vscode: 'text-blue-400',
 };
 
 export default function TechIcon({ name, size = 24, className = '' }) {

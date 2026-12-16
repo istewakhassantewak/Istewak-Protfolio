@@ -2,29 +2,62 @@
 @plugin "daisyui" {
   themes: false;
 }
+
 @theme {
-  --color-background: #f1f5f9;
-  --color-primary: #1d4ed8;
-  --color-secondary: #0369a1;
-  --color-accent: #0f766e;
-  --color-text: #0f172a;
-  --color-surface: #e2e8f0;
-  --color-surface-light: #cbd5e1;
+  --color-background: #040605;
+  --color-primary: #9db916;
+  --color-secondary: #669c23;
+  --color-accent: #edf025;
+  --color-text: #f3f4f6;
+  --color-surface: #0b0f0c;
+  --color-surface-light: #151b17;
   --font-sans: 'Inter', system-ui, sans-serif;
 }
 
 @layer base {
+  /* Global box-sizing reset & cross-browser text scaling */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   html {
     scroll-behavior: smooth;
-    color-scheme: light;
+    color-scheme: dark;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
     @apply bg-background text-text font-sans antialiased;
+    overflow-x: clip;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(157, 185, 22, 0.12), transparent 70%),
+      radial-gradient(circle at 85% 30%, rgba(61, 133, 49, 0.08), transparent 45%),
+      radial-gradient(circle at 15% 75%, rgba(237, 240, 37, 0.05), transparent 50%);
+    background-attachment: fixed;
+  }
+
+  /* Responsive media defaults */
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
+  }
+
+  img,
+  video {
+    height: auto;
   }
 
   ::selection {
-    @apply bg-primary/20 text-text;
+    @apply bg-primary/30 text-text;
   }
 
   :focus-visible {
@@ -32,17 +65,73 @@
   }
 }
 
+@keyframes text-shine {
+  0% {
+    background-position: 120% 50%;
+  }
+  50%,
+  100% {
+    background-position: -80% 50%;
+  }
+}
+
 @layer utilities {
+  /* Glassmorphic smoked dark surfaces with vendor-prefix fallbacks */
   .glass {
-    @apply bg-white/85 backdrop-blur-xl border border-slate-200/90 shadow-xs;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0.025) 100%
+    );
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    backdrop-filter: blur(20px) saturate(145%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+      0 8px 32px -8px rgba(0, 0, 0, 0.55);
   }
 
   .glass-card {
-    @apply bg-white/90 backdrop-blur-xl border border-slate-200/90 rounded-2xl shadow-sm;
+    max-width: 100%;
+    background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.075) 0%,
+      rgba(16, 21, 18, 0.55) 45%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(24px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 1rem;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px 0 0 rgba(255, 255, 255, 0.03),
+      0 20px 45px -15px rgba(0, 0, 0, 0.72);
   }
 
+  /* Animated gradient text with sweeping shine */
   .gradient-text {
-    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      115deg,
+      #edf025 0%,
+      #cfda14 14%,
+      #9db916 28%,
+      #669c23 40%,
+      #3d8531 46%,
+      #fefeb8 50%,
+      #edf025 54%,
+      #cfda14 66%,
+      #9db916 78%,
+      #669c23 90%,
+      #3d8531 100%
+    );
+    background-size: 240% 100%;
+    background-position: 100% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 14px rgba(157, 185, 22, 0.22));
+    animation: text-shine 4.8s ease-in-out infinite;
   }
 
   .gradient-border {
@@ -52,10 +141,115 @@
   .gradient-border::before {
     content: '';
     @apply absolute inset-0 rounded-2xl p-px pointer-events-none;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+    background: linear-gradient(135deg, #edf025, #9db916, #3d8531);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
+  }
+
+  /* Fluid container & typography scaling (320px -> 4K) */
+  .fluid-container {
+    width: min(100%, 82rem);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .text-fluid-hero {
+    font-size: clamp(1.85rem, 3.8vw + 0.85rem, 3.75rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .text-fluid-section {
+    font-size: clamp(1.7rem, 2.5vw + 0.9rem, 3rem);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  /* Safe-area spacing for notched mobile devices */
+  .safe-header {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .safe-drawer {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .safe-bottom-action {
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* Container query wrapper for adaptive project cards */
+  .project-card-shell {
+    container-type: inline-size;
+  }
+
+  @container (max-width: 300px) {
+    .project-card-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+/* Breakpoint 480px: Large phones & small foldables */
+@media (min-width: 480px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Breakpoint 768px: Tablets portrait */
+@media (min-width: 768px) {
+  .safe-header {
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
+  }
+}
+
+/* Breakpoint 1024px: Tablets landscape & small laptops */
+@media (min-width: 1024px) {
+  .hero-section {
+    padding-top: clamp(5.5rem, 8vh, 7rem);
+  }
+}
+
+/* Breakpoint 1280px: Standard laptops */
+@media (min-width: 1280px) {
+  .fluid-container {
+    width: min(100%, 84rem);
+  }
+}
+
+/* Breakpoint 1536px: Full HD & ultrawide monitors (cap measure & card sprawl) */
+@media (min-width: 1536px) {
+  .fluid-container {
+    width: min(100%, 86rem);
+  }
+}
+
+/* Landscape phones with short viewport height */
+@media (max-height: 540px) and (orientation: landscape) {
+  .hero-section {
+    min-height: auto;
+    padding-top: 5.5rem;
+    padding-bottom: 3rem;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .gradient-text {
+    animation: none;
+    background-position: 0% 50%;
   }
 }

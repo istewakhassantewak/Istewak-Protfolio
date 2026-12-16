@@ -11,6 +11,7 @@ export const navLinks = [
 export const socialLinks = [
   { name: 'GitHub', url: 'https://github.com/istewakhassantewak', icon: 'github' },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/istewak-hassan-tewak/', icon: 'linkedin' },
+  { name: 'WhatsApp', url: 'https://wa.me/8801314734019', icon: 'whatsapp' },
   { name: 'Facebook', url: 'https://www.facebook.com/istewakhassantewak121', icon: 'facebook' },
   { name: 'Instagram', url: 'https://www.instagram.com/istewak_hassan_tewak/', icon: 'instagram' },
   { name: 'YouTube', url: 'https://www.youtube.com/channel/UCcJZwJhF93XtWktTa_PsYLQ', icon: 'youtube' },
@@ -18,6 +19,8 @@ export const socialLinks = [
 
 export const contactInfo = {
   phone: '01342259140',
+  whatsapp: '01314734019',
+  whatsappUrl: 'https://wa.me/8801314734019',
   email: 'istewakhassantewak121@gmail.com',
   github: 'https://github.com/istewakhassantewak',
   linkedin: 'https://www.linkedin.com/in/istewak-hassan-tewak/',
@@ -104,7 +107,7 @@ export const experience = [
 export const education = [
   {
     institution: 'Daffodil International University',
-    degree: 'Bachelor of Science (B.Sc.) in Software Engineering',
+    degree: 'Bachelor of Science (B.Sc.) in Software Engineering (Major in Data Science)',
     graduated: 'June 2026',
     detail: 'CGPA: 3.77 / 4.00',
     highlight: true,
