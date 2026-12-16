@@ -15,7 +15,7 @@ export default function Footer() {
   const { goToSection } = useSectionNavigation();
 
   return (
-    <footer className="border-t border-white/10 py-12 px-4 md:px-6">
+    <footer className="border-t border-text/10 py-12 px-4 md:px-6">
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-3 gap-10 mb-10">
           <div>
@@ -29,7 +29,7 @@ export default function Footer() {
                 Istewak<span className="text-primary">.</span>
               </span>
             </Link>
-            <p className="text-text/50 text-sm leading-relaxed">
+            <p className="text-text/65 text-sm leading-relaxed">
               Software Engineer and Web Developer specializing in React.js and the MERN stack.
             </p>
           </div>
@@ -42,7 +42,7 @@ export default function Footer() {
                   {link.path ? (
                     <Link
                       to={link.path}
-                      className="text-text/50 hover:text-primary text-sm transition-colors"
+                      className="text-text/65 hover:text-primary text-sm transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -50,7 +50,7 @@ export default function Footer() {
                     <button
                       type="button"
                       onClick={() => goToSection(link.section)}
-                      className="text-text/50 hover:text-primary text-sm transition-colors cursor-pointer"
+                      className="text-text/65 hover:text-primary text-sm transition-colors cursor-pointer"
                     >
                       {link.label}
                     </button>
@@ -82,8 +82,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-8 text-center">
-          <p className="text-text/40 text-sm">
+        <div className="border-t border-text/10 pt-8 text-center">
+          <p className="text-text/60 text-sm">
             &copy; 2026 Istewak Hassan Tewak. All Rights Reserved.
           </p>
         </div>

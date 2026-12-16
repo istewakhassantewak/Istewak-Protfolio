@@ -21,14 +21,14 @@ export const contactInfo = {
   email: 'istewakhassantewak121@gmail.com',
   github: 'https://github.com/istewakhassantewak',
   linkedin: 'https://www.linkedin.com/in/istewak-hassan-tewak/',
-  location: 'Savar, Dhaka, Bangladesh',
+  location: 'Dhaka, Bangladesh',
 };
 
 export const stats = [
-  { label: 'Projects Completed', value: 23, suffix: '+' },
+  { label: 'Projects Completed', value: 27, suffix: '+' },
   { label: 'Specialization', text: 'React Specialist' },
   { label: 'Focus Area', text: 'MERN Stack' },
-  { label: 'CGPA', text: '3.75 / 4.00' },
+  { label: 'CGPA', text: '3.77 / 4.00' },
 ];
 
 export const aboutSkills = [
@@ -71,6 +71,17 @@ export const skillCategories = [
 
 export const experience = [
   {
+    period: 'August 2026 – Present',
+    title: 'Web Developer',
+    company: 'Lake Valley Duplex & Resort LTD.',
+    websiteUrl: 'https://www.lakevalleyflowercity.com',
+    websiteLabel: 'Visit www.lakevalleyflowercity.com',
+    bullets: [
+      'Engineering and maintaining the flagship Lake Valley Flower City website for responsive performance, reliability, and up-to-date property showcases.',
+      'Developing and supporting web platforms and digital initiatives across the company’s affiliated sister concerns.',
+    ],
+  },
+  {
     period: 'Aug 2025 – Dec 2025',
     title: 'Data Entry Operator (Remote)',
     company: 'Newness Fashion Ltd.',
@@ -95,7 +106,7 @@ export const education = [
     institution: 'Daffodil International University',
     degree: 'Bachelor of Science (B.Sc.) in Software Engineering',
     graduated: 'June 2026',
-    detail: 'CGPA: 3.75 / 4.00',
+    detail: 'CGPA: 3.77 / 4.00',
     highlight: true,
   },
   {
@@ -122,7 +133,7 @@ export const floatingTechIcons = [
 ];
 
 export const professionalSummary =
-  'Detail-oriented Software Engineering graduate with hands-on experience in web development, data management, and operational coordination. Skilled in building responsive applications with the MERN stack and maintaining accurate data systems.';
+  'Detail-oriented Software Engineering graduate serving as a Web Developer at Lake Valley Duplex & Resort LTD., overseeing the Lake Valley Flower City web platform and digital initiatives across affiliated sister concerns. Skilled in building responsive, reliable web applications with React.js, Tailwind CSS, and the MERN stack.';
 
 export const siteMeta = {
   name: 'Istewak Hassan Tewak',

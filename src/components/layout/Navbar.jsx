@@ -1,9 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HiMenu, HiX, HiSun, HiMoon } from 'react-icons/hi';
+import { HiMenu, HiX } from 'react-icons/hi';
 import { navLinks } from '../../data/site';
-import { useTheme } from '../../context/ThemeContext';
 import { useSectionNavigation } from '../../hooks/useSectionNavigation';
 
 function NavItem({ link, isActive, onSectionClick, className }) {
@@ -31,7 +30,6 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  const { theme, toggleTheme } = useTheme();
   const location = useLocation();
   const { goToSection } = useSectionNavigation();
 
@@ -98,27 +96,23 @@ export default function Navbar() {
     const base = 'relative px-4 py-2 text-sm rounded-lg transition-all cursor-pointer font-medium';
     return active
       ? `${base} text-primary`
-      : `${base} text-text/70 hover:text-text hover:bg-white/5`;
+      : `${base} text-text/75 hover:text-text hover:bg-text/5`;
   };
 
   const mobileLinkClass = (link) => {
     const active = isLinkActive(link);
     const base =
-      'flex items-center gap-3 w-full text-left py-3.5 px-2 text-base font-medium border-b border-white/10 dark:border-white/10 transition-colors cursor-pointer';
+      'flex items-center gap-3 w-full text-left py-3.5 px-2 text-base font-medium border-b border-text/10 transition-colors cursor-pointer';
     return active
       ? `${base} text-primary`
       : `${base} text-text hover:text-primary`;
   };
 
-  // Solid background for mobile drawer — readable in both themes
-  const drawerBg =
-    theme === 'dark'
-      ? 'bg-slate-900/95 backdrop-blur-xl border-l border-white/10'
-      : 'bg-white/95 backdrop-blur-xl border-l border-black/10';
+  const drawerBg = 'bg-white/95 backdrop-blur-xl border-l border-text/10';
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? ' shadow-lg shadow-black/10 py-3' : 'bg-transparent py-5'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-background/90 backdrop-blur-xl border-b border-text/10 shadow-sm py-3' : 'bg-transparent py-5'
         }`}
     >
       <nav
@@ -170,23 +164,10 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            className="p-2.5 rounded-xl glass hover:bg-white/10 transition-colors cursor-pointer"
-          >
-            {theme === 'dark' ? (
-              <HiSun size={20} className="text-yellow-400" />
-            ) : (
-              <HiMoon size={20} className="text-secondary" />
-            )}
-          </button>
-
-          <button
-            type="button"
             onClick={() => setMenuOpen((open) => !open)}
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
-            className="lg:hidden p-2.5 rounded-xl glass hover:bg-white/10 transition-colors cursor-pointer"
+            className="lg:hidden p-2.5 rounded-xl glass hover:bg-text/10 transition-colors cursor-pointer"
           >
             {menuOpen ? <HiX size={22} /> : <HiMenu size={22} />}
           </button>
@@ -217,14 +198,14 @@ export default function Navbar() {
               className={`fixed top-0 right-0 h-full w-72 z-50 lg:hidden flex flex-col ${drawerBg}`}
             >
               {/* Drawer header */}
-              <div className="flex items-center justify-between px-6 py-5 border-b border-white/10">
+              <div className="flex items-center justify-between px-6 py-5 border-b border-text/10">
                 <span className="font-bold text-base">
                   Istewak<span className="text-primary">.</span>
                 </span>
                 <button
                   type="button"
                   onClick={() => setMenuOpen(false)}
-                  className="p-2 rounded-lg hover:bg-white/10 transition-colors"
+                  className="p-2 rounded-lg hover:bg-text/10 transition-colors"
                   aria-label="Close menu"
                 >
                   <HiX size={20} />

@@ -14,7 +14,7 @@ export default function NotFoundPage() {
           <Button href="/" variant="primary">Back to Home</Button>
           <Link
             to="/projects"
-            className="inline-flex items-center px-6 py-3 rounded-xl glass text-sm font-semibold hover:bg-white/10 transition-colors"
+            className="inline-flex items-center px-6 py-3 rounded-xl glass text-sm font-semibold hover:bg-primary/10 hover:text-primary transition-colors"
           >
             View Projects
           </Link>

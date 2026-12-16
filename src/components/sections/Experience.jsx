@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion';
-import { HiBriefcase } from 'react-icons/hi';
+import { HiBriefcase, HiExternalLink } from 'react-icons/hi';
 import { experience } from '../../data/site';
 import { SectionHeading, SectionWrapper } from '../ui/SectionHeading';
 import AnimatedCard from '../ui/AnimatedCard';
 
 export default function Experience() {
   return (
-    <SectionWrapper id="experience" className="bg-white/[0.02]">
+    <SectionWrapper id="experience" className="bg-surface/40">
       <SectionHeading
         title="Professional Experience"
         subtitle="Work experience across web development, data management, and operations."
@@ -49,6 +49,19 @@ export default function Experience() {
                       </li>
                     ))}
                   </ul>
+                  {item.websiteUrl && (
+                    <div className="mt-4 pt-3 border-t border-text/10">
+                      <a
+                        href={item.websiteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-primary/10 text-primary text-xs font-semibold hover:bg-primary/20 border border-primary/20 transition-colors whitespace-nowrap"
+                      >
+                        <HiExternalLink size={14} aria-hidden="true" />
+                        {item.websiteLabel || 'Visit Website'}
+                      </a>
+                    </div>
+                  )}
                 </motion.article>
               </div>
             </AnimatedCard>

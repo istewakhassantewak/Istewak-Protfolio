@@ -12,6 +12,11 @@ const TOPIC_LABELS = {
   django: 'Django',
   python: 'Python',
   localstorage: 'LocalStorage',
+  typescript: 'TypeScript',
+  express: 'Express',
+  mongodb: 'MongoDB',
+  firebase: 'Firebase',
+  nodejs: 'Node.js',
 };
 
 function mapTopics(topics = []) {
@@ -27,6 +32,7 @@ function createProject({
   title,
   description,
   liveUrl,
+  mainUrl,
   githubUrl,
   repoName,
   topics = [],
@@ -37,6 +43,7 @@ function createProject({
     description,
     tech: mapTopics(topics),
     liveUrl: liveUrl || githubUrl,
+    mainUrl: mainUrl || null,
     githubUrl,
     repoName,
   };
@@ -44,14 +51,44 @@ function createProject({
 
 export const featuredProjects = [
   createProject({
-    id: 'gan-shunen',
-    title: 'Gan Shunen',
+    id: 'lake-valley-flower-city',
+    title: 'Lake Valley Flower City',
     description:
-      'Music web app for browsing and playing songs with a responsive HTML, CSS, and JavaScript interface.',
-    liveUrl: 'https://gan-shunen.vercel.app',
-    githubUrl: 'https://github.com/istewakhassantewak/Gan-Shunen',
-    repoName: 'Gan-Shunen',
-    topics: ['html5', 'css3', 'javascript'],
+      'Full-stack real estate and township platform featuring property showcases, interactive galleries, and inquiry workflows.',
+    liveUrl: 'https://www.lakevalleyflowercity.com',
+    githubUrl: 'https://github.com/istewakhassantewak/lake-valley-main-2',
+    repoName: 'lake-valley-main-2',
+    topics: ['react', 'tailwindcss', 'express', 'mongodb', 'firebase'],
+  }),
+  createProject({
+    id: 'anwar-hossain-rana',
+    title: 'Anwar Hossain Rana Portfolio',
+    description:
+      'Executive personal portfolio built with React, Tailwind CSS, and DaisyUI, deployed on a custom production domain.',
+    liveUrl: 'https://royalrana.com/',
+    githubUrl: 'https://github.com/istewakhassantewak/anwar-hossain-rana',
+    repoName: 'anwar-hossain-rana',
+    topics: ['react', 'tailwindcss', 'daisyui', 'javascript'],
+  }),
+  createProject({
+    id: 'sanjida-islam-lamia-portfolio',
+    title: 'Sanjida Islam Lamia Portfolio',
+    description:
+      'Modern interactive portfolio crafted with React, TypeScript, Tailwind CSS, and Framer Motion.',
+    liveUrl: 'https://sanjida-islam-lamia-portfolio.vercel.app',
+    githubUrl: 'https://github.com/istewakhassantewak/Sanjida-Islam-Lamia-Portfolio',
+    repoName: 'Sanjida-Islam-Lamia-Portfolio',
+    topics: ['react', 'typescript', 'tailwindcss', 'express'],
+  }),
+  createProject({
+    id: 'desh-ghuri-web',
+    title: 'Desh Ghuri Web',
+    description:
+      'Travel booking platform with authentication, package management, and payment gateway integration.',
+    liveUrl: 'https://desh-ghuri-web.vercel.app',
+    githubUrl: 'https://github.com/istewakhassantewak/Desh-Ghuri-Web',
+    repoName: 'Desh-Ghuri-Web',
+    topics: ['django', 'python', 'javascript', 'css3'],
   }),
   createProject({
     id: 'career-hub',
@@ -73,7 +110,29 @@ export const featuredProjects = [
     repoName: 'Book-Review',
     topics: ['react', 'react-router', 'tailwindcss', 'javascript', 'localstorage'],
   }),
+];
 
+export const additionalProjects = [
+  createProject({
+    id: 'lake-valley-main',
+    title: 'Lake Valley Real Estate (v1)',
+    description:
+      'Initial full-stack real estate web platform for Lake Valley Flower City built with React, Tailwind CSS, Express, and MongoDB.',
+    liveUrl: 'https://lake-valley-main.vercel.app',
+    githubUrl: 'https://github.com/istewakhassantewak/Lake-valley-Main',
+    repoName: 'Lake-valley-Main',
+    topics: ['react', 'tailwindcss', 'daisyui', 'express', 'mongodb'],
+  }),
+  createProject({
+    id: 'gan-shunen',
+    title: 'Gan Shunen',
+    description:
+      'Music web app for browsing and playing songs with a responsive HTML, CSS, and JavaScript interface.',
+    liveUrl: 'https://gan-shunen.vercel.app',
+    githubUrl: 'https://github.com/istewakhassantewak/Gan-Shunen',
+    repoName: 'Gan-Shunen',
+    topics: ['html5', 'css3', 'javascript'],
+  }),
   createProject({
     id: 'alphabet-clash-pro',
     title: 'Alphabet Clash Pro',
@@ -92,23 +151,6 @@ export const featuredProjects = [
     repoName: 'Movie-Dekhi',
     topics: ['html5', 'css3', 'javascript'],
   }),
-
-  createProject({
-    id: 'desh-ghuri-web',
-    title: 'Desh Ghuri Web',
-    description:
-      'Travel booking platform with authentication, package management, and payment gateway integration.',
-    liveUrl: 'https://desh-ghuri-web.vercel.app',
-    githubUrl: 'https://github.com/istewakhassantewak/Desh-Ghuri-Web',
-    repoName: 'Desh-Ghuri-Web',
-    topics: ['django', 'python', 'javascript', 'css3'],
-  }),
-
-
-
-];
-
-export const additionalProjects = [
   createProject({
     id: 'nikhut-ticketing',
     title: 'Nikhut Ticketing',

@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 const VARIANTS = {
   primary:
     'bg-gradient-to-r from-primary to-secondary text-white hover:shadow-lg hover:shadow-primary/25 hover:scale-[1.02]',
-  secondary: 'glass text-text hover:bg-white/10 hover:border-primary/50 border border-white/10',
+  secondary: 'bg-white text-text hover:bg-surface/70 hover:border-primary/50 border border-text/15 shadow-xs',
   outline: 'border border-primary/50 text-primary hover:bg-primary/10 hover:scale-[1.02]',
-  ghost: 'text-text/70 hover:text-text hover:bg-white/5',
+  ghost: 'text-text/75 hover:text-text hover:bg-text/5',
 };
 
 export default function Button({
@@ -19,7 +19,7 @@ export default function Button({
   ...props
 }) {
   const base =
-    'inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm md:text-base transition-all duration-300 cursor-pointer';
+    'inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm md:text-base transition-all duration-300 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed';
   const classes = `${base} ${VARIANTS[variant]} ${className}`;
 
   if (href) {

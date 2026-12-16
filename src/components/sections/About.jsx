@@ -1,4 +1,4 @@
-import { HiAcademicCap, HiLocationMarker } from 'react-icons/hi';
+import { HiAcademicCap, HiBriefcase, HiExternalLink, HiLocationMarker } from 'react-icons/hi';
 import { aboutSkills, stats, professionalSummary, contactInfo } from '../../data/site';
 import { useInView, useCounter } from '../../hooks/useScrollProgress';
 import { SectionHeading, SectionWrapper } from '../ui/SectionHeading';
@@ -39,12 +39,34 @@ export default function About() {
             <h3 className="text-2xl font-bold mb-4">Istewak Hassan Tewak</h3>
             <p className="text-text/70 leading-relaxed mb-6">{professionalSummary}</p>
 
+            <div className="flex items-start gap-3 p-4 rounded-xl bg-primary/5 border border-primary/20 mb-5">
+              <HiBriefcase className="text-primary mt-1 shrink-0" size={20} aria-hidden="true" />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-0.5">
+                  Current Role · August 2026 – Present
+                </p>
+                <p className="font-semibold text-text">Web Developer at Lake Valley Duplex &amp; Resort LTD.</p>
+                <p className="text-text/70 text-sm mt-0.5">
+                  Leading web development and maintenance for Lake Valley Flower City and digital initiatives across affiliated sister concerns.
+                </p>
+                <a
+                  href="https://www.lakevalleyflowercity.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 mt-3 px-3.5 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold hover:bg-secondary transition-colors whitespace-nowrap shadow-xs"
+                >
+                  <HiExternalLink size={14} aria-hidden="true" />
+                  Visit www.lakevalleyflowercity.com
+                </a>
+              </div>
+            </div>
+
             <div className="flex items-start gap-3 mb-4">
               <HiAcademicCap className="text-primary mt-1 shrink-0" size={20} aria-hidden="true" />
               <div>
                 <p className="font-semibold">Bachelor of Science (B.Sc.) in Software Engineering</p>
                 <p className="text-text/60 text-sm">Daffodil International University</p>
-                <p className="text-accent text-sm">Graduated: June 2026 · CGPA 3.75</p>
+                <p className="text-accent text-sm">Graduated: June 2026 · CGPA 3.77</p>
               </div>
             </div>
 
